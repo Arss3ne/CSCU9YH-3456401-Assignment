@@ -29,7 +29,7 @@ class Page1Fragment : Fragment() {
         calendarView.setOnDateChangeListener { _, year, month, day -> viewModel.date.value = formatDate(day, month, year) }
         return view
     }
-    // turn date data to String (like 06/12/2026) and DatePicker months start with 0 (January)
+    // turn date data to String (like 06/12/2026). Months start in 0 and ends with 11 due to how coding works
     private fun formatDate(day: Int, month: Int, year: Int): String {
         return String.format("%02d/%02d/%04d", day, month + 1, year)
     }
