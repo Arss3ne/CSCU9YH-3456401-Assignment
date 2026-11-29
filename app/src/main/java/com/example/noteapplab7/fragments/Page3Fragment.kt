@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
@@ -46,7 +47,11 @@ class Page3Fragment : Fragment() {
         }
 
         delAll.setOnClickListener {
-
+            if ((viewModel.notes.value ?: emptyList()).isEmpty()) {
+                Toast.makeText(requireContext(), "There are no notes to delete.", Toast.LENGTH_SHORT).show()
+            } else {
+                confirmDeleteAll()
+            }
         }
 
         viewModel.notes.observe(viewLifecycleOwner, notesObserver)
@@ -63,6 +68,15 @@ class Page3Fragment : Fragment() {
                     update.removeAt(index)
                     viewModel.notes.value = update
                 }
+            }
+            .show()
+    }
+
+    private fun confirmDeleteAll() {
+        AlertDialog.Builder(requireContext()).setTitle("Delete all stored notes?").setMessage("This will permanently erase all stored notes from your saved file.")
+            .setNegativeButton("Cancel", null) // close dialog
+            .setPositiveButton("Delete All") { _, _ ->
+                viewModel.notes.value = emptyList()
             }
             .show()
     }
