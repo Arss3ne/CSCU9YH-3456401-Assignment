@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">CSCU9YH - Notes App Assignment</string>
+    <string name="tab1">Date Selection</string>
+    <string name="dateSelected">%1$s</string>
+
+    <string name="tab2">Note Entry</string>
+    <string name="notesNone">No notes saved</string>
+
+    <string name="tab3">Note Logs</string>
+    <string name="log">%1$s</string>
+</resources>
