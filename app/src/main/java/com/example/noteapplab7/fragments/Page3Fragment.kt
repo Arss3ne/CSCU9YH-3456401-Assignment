@@ -26,7 +26,10 @@ class Page3Fragment : Fragment() {
         val v = inflater.inflate(R.layout.page3_fragment, container, false)
         val notesList = v.findViewById<LinearLayout>(R.id.notesList)
         val notesPlaceholder = v.findViewById<TextView>(R.id.notesPlaceholder)
+
         val delAll = v.findViewById<Button>(R.id.delAllBtn)
+        val sortToggle = v.findViewById<Button>(R.id.sortBtn)
+
         val notesObserver = Observer<List<String>> { newNotes ->
             notesList.removeAllViews() // rebuild cards when list updates/changes
             notesPlaceholder.visibility = if (newNotes.isEmpty()) View.VISIBLE else View.GONE
@@ -54,6 +57,16 @@ class Page3Fragment : Fragment() {
             }
         }
 
+        fun refreshLabel() {
+            sortToggle.text = if (viewModel.sortToggle.value == true) "Sort by Oldest" else "Sort by Newest"
+        }
+        sortToggle.setOnClickListener {
+            viewModel.notes.value = (viewModel.notes.value ?: emptyList()).reversed()
+            viewModel.sortToggle.value = !(viewModel.sortToggle.value ?: false)
+            refreshLabel()
+        }
+
+        refreshLabel()
         viewModel.notes.observe(viewLifecycleOwner, notesObserver)
         return v
     }

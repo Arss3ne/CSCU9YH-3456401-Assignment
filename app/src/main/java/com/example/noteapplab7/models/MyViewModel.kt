@@ -15,6 +15,10 @@ class MyViewModel : ViewModel() {
     val notes: MutableLiveData<List<String>>
         get() = _notes
 
+    val sortToggle = MutableLiveData<Boolean>().apply {
+        value = false
+    }
+
     init {
         _date.value = ""
         _notes.value = emptyList()
