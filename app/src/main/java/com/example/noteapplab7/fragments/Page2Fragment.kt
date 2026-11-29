@@ -39,7 +39,8 @@ class Page2Fragment : Fragment() {
 
         saveBtn.setOnClickListener {
             val text = noteInput.text.toString()
-            val title = titleInput.text.toString()
+            val titleIn = titleInput.text.toString()
+            val title = if(titleIn.isBlank()) "Note" else titleIn
             if (text.isNotBlank()) { // does not accept empty/space only text
                 val entry ="$title| $text| Date saved: ${viewModel.date.value}" // text + chosen date
                 viewModel.notes.value = (viewModel.notes.value ?: emptyList()) + entry

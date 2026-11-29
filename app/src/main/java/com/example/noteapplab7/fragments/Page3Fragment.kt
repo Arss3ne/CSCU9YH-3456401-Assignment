@@ -4,8 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -23,20 +25,45 @@ class Page3Fragment : Fragment() {
         val v = inflater.inflate(R.layout.page3_fragment, container, false)
         val notesList = v.findViewById<LinearLayout>(R.id.notesList)
         val notesPlaceholder = v.findViewById<TextView>(R.id.notesPlaceholder)
+        val delAll = v.findViewById<Button>(R.id.delAllBtn)
         val notesObserver = Observer<List<String>> { newNotes ->
             notesList.removeAllViews() // rebuild cards when list updates/changes
             notesPlaceholder.visibility = if (newNotes.isEmpty()) View.VISIBLE else View.GONE
-            for (note in newNotes) {
-                val split = note.split("|")
+            for (index in newNotes.indices) { // index instead of note since index to detect what pos the note is in the list
+                val split = newNotes[index].split("|")
                 val card = inflater.inflate(R.layout.note_card, notesList, false)
                 card.findViewById<TextView>(R.id.noteTitle).text = split[0]
                 card.findViewById<TextView>(R.id.noteText).text = split[1]
                 card.findViewById<TextView>(R.id.noteDate).text = split[2]
+
+                // hold down card to delete note
+                card.setOnLongClickListener {
+                    confirmDelete(index) // what note is checked?
+                    true // long press handled
+                }
                 notesList.addView(card)
             }
         }
 
+        delAll.setOnClickListener {
+
+        }
+
         viewModel.notes.observe(viewLifecycleOwner, notesObserver)
         return v
+    }
+
+    private fun confirmDelete(index: Int) {
+        AlertDialog.Builder(requireContext()).setTitle("Delete this note?").setMessage("This will permanently erase the note from your saved file.")
+            .setNegativeButton("Cancel", null) // close dialog
+            .setPositiveButton("Delete") { _, _ ->
+                // copy current list, remove this note, set it back as new list. triggers redraw here and MainActivity
+                val update = (viewModel.notes.value ?: emptyList()).toMutableList()
+                if (index < update.size) {
+                    update.removeAt(index)
+                    viewModel.notes.value = update
+                }
+            }
+            .show()
     }
 }
