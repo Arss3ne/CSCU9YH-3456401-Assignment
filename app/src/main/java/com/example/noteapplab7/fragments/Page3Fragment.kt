@@ -49,7 +49,9 @@ class Page3Fragment : Fragment() {
             }
         }
 
+        // says in the tin. Delete all entries.
         delAll.setOnClickListener {
+            // check if there IS notes to delete
             if ((viewModel.notes.value ?: emptyList()).isEmpty()) {
                 Toast.makeText(requireContext(), "There are no notes to delete.", Toast.LENGTH_SHORT).show()
             } else {
@@ -57,20 +59,25 @@ class Page3Fragment : Fragment() {
             }
         }
 
+        // method to rewrite the text on the sort by newest/oldest button
         fun refreshLabel() {
             sortToggle.text = if (viewModel.sortToggle.value == true) "Sort by Oldest" else "Sort by Newest"
         }
+
+        // says in the tin. Sorts all note entries by oldest/newest
         sortToggle.setOnClickListener {
             viewModel.notes.value = (viewModel.notes.value ?: emptyList()).reversed()
             viewModel.sortToggle.value = !(viewModel.sortToggle.value ?: false)
             refreshLabel()
         }
 
+        // call it initially to make sure it is set to the right label
         refreshLabel()
         viewModel.notes.observe(viewLifecycleOwner, notesObserver)
         return v
     }
 
+    // method to delete a note entry
     private fun confirmDelete(index: Int) {
         AlertDialog.Builder(requireContext()).setTitle("Delete this note?").setMessage("This will permanently erase the note from your saved file.")
             .setNegativeButton("Cancel", null) // close dialog
@@ -78,13 +85,14 @@ class Page3Fragment : Fragment() {
                 // copy current list, remove this note, set it back as new list. triggers redraw here and MainActivity
                 val update = (viewModel.notes.value ?: emptyList()).toMutableList()
                 if (index < update.size) {
-                    update.removeAt(index)
+                    update.removeAt(index) // target specifically that slot in the list
                     viewModel.notes.value = update
                 }
             }
             .show()
     }
 
+    // method to delete all note entries
     private fun confirmDeleteAll() {
         AlertDialog.Builder(requireContext()).setTitle("Delete all stored notes?").setMessage("This will permanently erase all stored notes from your saved file.")
             .setNegativeButton("Cancel", null) // close dialog

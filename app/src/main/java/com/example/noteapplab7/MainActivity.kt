@@ -17,6 +17,7 @@ import com.example.noteapplab7.models.MyViewModel
 
 class MainActivity : AppCompatActivity() {
 
+    // kotlin equivalent to FINAL variables in java
     companion object {
         private const val PREFS_NAME = "com.example.noteapplab7.NOTES"
         private const val KEY_COUNT = "noteCount" // should be self-explanatory but this counts the total amount of notes
@@ -52,8 +53,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main_linear)
+
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
+
+        // loads notes IF there are stored notes
         val viewModel = ViewModelProvider(this)[MyViewModel::class.java]
         viewModel.notes.value = loadNotes()
 

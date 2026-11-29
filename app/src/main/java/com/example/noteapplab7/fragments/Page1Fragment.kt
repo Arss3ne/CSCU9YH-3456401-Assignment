@@ -20,6 +20,7 @@ class Page1Fragment : Fragment() {
         } ?: throw Exception("Invalid Activity")
         val view = inflater.inflate(R.layout.page1_fragment, container, false)
         val calendarView = view.findViewById<CalendarView>(R.id.calendarView)
+        // first start up of the app will default to today's date since the date value will be empty
         if (viewModel.date.value.isNullOrEmpty()) {
             val today = Calendar.getInstance()
             viewModel.date.value = formatDate(
@@ -29,6 +30,7 @@ class Page1Fragment : Fragment() {
         calendarView.setOnDateChangeListener { _, year, month, day -> viewModel.date.value = formatDate(day, month, year) }
         return view
     }
+
     // turn date data to String (like 06/12/2026). Months start in 0 and ends with 11 due to how coding works
     private fun formatDate(day: Int, month: Int, year: Int): String {
         return String.format("%02d/%02d/%04d", day, month + 1, year)
