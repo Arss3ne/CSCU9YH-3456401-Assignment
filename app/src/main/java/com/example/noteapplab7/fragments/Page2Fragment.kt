@@ -21,6 +21,7 @@ class Page2Fragment : Fragment() {
         } ?: throw Exception("Invalid Activity")
         val v = inflater.inflate(R.layout.page2_fragment, container, false)
         val dateView = v.findViewById<TextView>(R.id.textView)
+        val titleInput = v.findViewById<EditText>(R.id.editTitle)
         val noteInput = v.findViewById<EditText>(R.id.editValue)
         val clearBtn = v.findViewById<Button>(R.id.clearBtn)
         val saveBtn = v.findViewById<Button>(R.id.saveBtn)
@@ -33,14 +34,17 @@ class Page2Fragment : Fragment() {
         // says in the tin. clear it
         clearBtn.setOnClickListener {
             noteInput.setText("")
+            titleInput.setText("")
         }
 
         saveBtn.setOnClickListener {
             val text = noteInput.text.toString()
+            val title = titleInput.text.toString()
             if (text.isNotBlank()) { // does not accept empty/space only text
-                val entry ="$text| Date saved: ${viewModel.date.value}" // text + chosen date
+                val entry ="$title| $text| Date saved: ${viewModel.date.value}" // text + chosen date
                 viewModel.notes.value = (viewModel.notes.value ?: emptyList()) + entry
                 noteInput.setText("")
+                titleInput.setText("")
             }
         }
 

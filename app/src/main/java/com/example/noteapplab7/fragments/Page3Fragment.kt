@@ -29,19 +29,13 @@ class Page3Fragment : Fragment() {
             for (note in newNotes) {
                 val split = note.split("|")
                 val card = inflater.inflate(R.layout.note_card, notesList, false)
-                card.findViewById<TextView>(R.id.noteText).text = split[0]
-                card.findViewById<TextView>(R.id.noteDate).text = split[1]
+                card.findViewById<TextView>(R.id.noteTitle).text = split[0]
+                card.findViewById<TextView>(R.id.noteText).text = split[1]
+                card.findViewById<TextView>(R.id.noteDate).text = split[2]
                 notesList.addView(card)
             }
         }
 
-        val dateView = v.findViewById<TextView>(R.id.textView)
-        val dateObserver = Observer<String> { newDate ->
-            //%1$s field is replaced with newDate string in strings.xml
-            dateView.text = getString(R.string.dateSelected, newDate)
-        }
-
-        viewModel.date.observe(viewLifecycleOwner, dateObserver)
         viewModel.notes.observe(viewLifecycleOwner, notesObserver)
         return v
     }
